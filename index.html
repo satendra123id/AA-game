@@ -3,35 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Offline Gaming UI with Gameplay</title>
+<title>Pro Gaming UI Demo</title>
 <style>
-  /* Basic Theme */
+  /* Basic Theme & Reset */
   body { background-color: #12050b; color: white; font-family: sans-serif; margin: 0; padding-bottom: 70px; }
-  .header { display: flex; justify-content: space-between; padding: 15px; background-color: #1a0810; align-items: center; }
+  
+  /* Header */
+  .header { display: flex; justify-content: space-between; padding: 15px; background-color: #1a0810; align-items: center; border-bottom: 1px solid #333;}
   .logo { color: #d4af37; font-weight: bold; font-size: 18px; }
+  .header-icons { font-size: 20px; }
+  
+  /* Banner */
+  .banner { background: linear-gradient(to right, #000428, #004e92); margin: 10px; border-radius: 10px; height: 120px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border: 1px solid #444;}
+  .banner-text { font-size: 20px; font-weight: bold; font-style: italic; color: gold;}
   
   /* User Info */
-  .user-info { display: flex; justify-content: space-between; padding: 15px; background-color: #2a0c16; margin: 10px; border-radius: 10px; }
-  .wallet-buttons button { background: linear-gradient(to bottom, #d4af37, #aa7c11); border: none; padding: 8px 12px; border-radius: 5px; font-weight: bold; }
+  .user-info { display: flex; justify-content: space-between; padding: 15px; background-color: #2a0c16; margin: 10px; border-radius: 10px; border: 1px solid #444;}
+  .wallet-buttons button { background: linear-gradient(to bottom, #d4af37, #aa7c11); border: none; padding: 8px 12px; border-radius: 5px; font-weight: bold; cursor: pointer;}
 
-  /* Layout */
+  /* Main Layout */
   .main-container { display: flex; }
+  
+  /* Sidebar Categories */
   .sidebar { width: 25%; padding: 10px; }
   .sidebar-item { background-color: #3b0b1c; padding: 15px 5px; text-align: center; margin-bottom: 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; transition: 0.3s;}
   .active-tab { border-left: 4px solid #ff4500; background-color: #5c112a;}
 
-  /* Game Cards Area */
+  /* Game Grid */
   .game-grid { width: 75%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px 10px 10px 0; }
-  .game-card { border-radius: 10px; height: 110px; background-color: #333; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #444;}
+  .game-card { border-radius: 10px; height: 120px; background: linear-gradient(135deg, #2b2b2b, #111); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; border: 1px solid #333; position: relative; overflow: hidden;}
   .game-card:hover { border-color: #d4af37; }
-  .game-icon { font-size: 30px; margin-bottom: 5px; }
-  .game-name { font-size: 12px; font-weight: bold; text-align: center;}
+  .game-icon { font-size: 40px; margin-bottom: 5px; z-index: 2;}
+  .game-name { font-size: 12px; font-weight: bold; text-align: center; z-index: 2; background: rgba(0,0,0,0.6); width: 100%; position: absolute; bottom: 0; padding: 5px 0;}
+  .new-tag { position: absolute; top: 0; left: 0; background: green; color: white; font-size: 10px; padding: 2px 5px; border-bottom-right-radius: 5px; z-index: 3;}
 
-  /* Mini Game Section (Hidden by default) */
-  #game-play-area { display: none; background-color: #2a0c16; margin: 10px; padding: 20px; border-radius: 10px; text-align: center; border: 2px solid #d4af37;}
-  .dice-box { font-size: 50px; margin: 10px 0; background: #111; display: inline-block; padding: 10px 20px; border-radius: 10px; color: #ff4500; }
+  /* Gameplay Areas (Hidden by default) */
+  .play-area { display: none; background-color: #2a0c16; margin: 10px; padding: 20px; border-radius: 10px; text-align: center; border: 2px solid #d4af37;}
+  .slot-machine { display: flex; justify-content: center; gap: 10px; margin: 20px 0; font-size: 50px; background: #111; padding: 20px; border-radius: 10px;}
   .play-btn { background: linear-gradient(to right, #6b0f24, #b01b3c); color: white; border: none; padding: 10px 20px; font-size: 16px; font-weight: bold; border-radius: 5px; cursor: pointer; margin-top: 10px;}
-  #game-message { margin-top: 10px; font-size: 14px; color: #aaa; }
+  .close-btn { background: #333; color: white; border: none; padding: 10px 20px; font-size: 16px; border-radius: 5px; cursor: pointer; margin-top: 10px;}
+  .msg { margin-top: 10px; font-size: 14px; font-weight: bold;}
 
   /* Bottom Navigation */
   .bottom-nav { position: fixed; bottom: 0; width: 100%; display: flex; justify-content: space-around; align-items: center; background-color: #1a0810; padding: 10px 0; border-top: 1px solid #333; z-index: 100; }
@@ -41,114 +52,190 @@
 <body>
 
   <div class="header">
-    <div class="logo">▲ AA.GAME (Offline Demo)</div>
+    <div class="logo">▲ AA.GAME (Store Demo)</div>
+    <div class="header-icons">👤 ✉️</div>
+  </div>
+
+  <div class="banner">
+    <div class="banner-text">WIN OVER<br>₹1M DAILY</div>
+    <button style="padding: 8px 15px; border-radius: 20px; border:none; background:#ff2a5f; color:white; font-weight:bold;">JOIN NOW</button>
   </div>
 
   <div class="user-info">
     <div>
-      <div style="font-size: 14px; color: #fff; font-weight: bold;">sitaram Lodhi</div>
-      <div id="balance-display" style="font-size: 20px; color: #d4af37; font-weight: bold;">₹ 500</div>
+      <div style="font-size: 14px; color: #fff; font-weight: bold;">sitaram Lodhi <span style="background: silver; color: black; font-size: 10px; padding: 2px 4px; border-radius: 3px;">VIP 0</span></div>
+      <div id="balance-display" style="font-size: 20px; color: #d4af37; font-weight: bold;">₹ 5000.00</div>
     </div>
     <div class="wallet-buttons">
       <button onclick="addFunds()">+ Deposit</button>
     </div>
   </div>
 
-  <div id="game-play-area">
-    <h3 style="margin: 0; color: #d4af37;">Lucky Dice Roll</h3>
-    <p style="font-size: 12px; color: #ccc;">Roll 4, 5, or 6 to WIN ₹50. Roll 1, 2, or 3 to LOSE ₹50.</p>
-    <div class="dice-box" id="dice-result">🎲</div><br>
-    <button class="play-btn" onclick="rollDice()">Roll Dice (Cost: ₹50)</button>
-    <button class="play-btn" style="background: #333;" onclick="closeGame()">Back to Menu</button>
-    <div id="game-message">Ready to play!</div>
+  <div id="slot-area" class="play-area">
+    <h3 style="margin: 0; color: #d4af37;">Mini Slot 777</h3>
+    <p style="font-size: 12px; color: #ccc;">Match 3 to win ₹500! (Cost: ₹100)</p>
+    <div class="slot-machine">
+      <div id="slot1">🍒</div>
+      <div id="slot2">🍒</div>
+      <div id="slot3">🍋</div>
+    </div>
+    <button class="play-btn" onclick="spinSlots()">SPIN</button>
+    <button class="close-btn" onclick="showMenu()">Back</button>
+    <div id="slot-msg" class="msg" style="color: #aaa;">Ready to spin!</div>
+  </div>
+
+  <div id="dice-area" class="play-area">
+    <h3 style="margin: 0; color: #d4af37;">Lucky Dice</h3>
+    <p style="font-size: 12px; color: #ccc;">Roll 4, 5, or 6 to WIN ₹100. (Cost: ₹50)</p>
+    <div style="font-size: 60px; margin: 10px 0; background: #111; display: inline-block; padding: 10px 30px; border-radius: 10px;" id="dice-result">🎲</div><br>
+    <button class="play-btn" onclick="rollDice()">ROLL</button>
+    <button class="close-btn" onclick="showMenu()">Back</button>
+    <div id="dice-msg" class="msg" style="color: #aaa;">Ready to roll!</div>
   </div>
 
   <div class="main-container" id="menu-area">
     <div class="sidebar">
       <div class="sidebar-item active-tab">🔥 HOT</div>
       <div class="sidebar-item">🃏 CASINO</div>
+      <div class="sidebar-item">🎰 SLOT</div>
+      <div class="sidebar-item">🎲 GAMES</div>
+      <div class="sidebar-item">🦈 FISHING</div>
     </div>
 
     <div class="game-grid">
-      <div class="game-card" onclick="openGame()">
+      <div class="game-card" onclick="openGame('slot')">
+        <div class="new-tag">NEW</div>
+        <div class="game-icon">🎰</div>
+        <div class="game-name">Mini Slot 777</div>
+      </div>
+      
+      <div class="game-card" onclick="openGame('dice')">
         <div class="game-icon">🎲</div>
         <div class="game-name">Lucky Dice</div>
       </div>
-      
+
       <div class="game-card">
+        <div class="new-tag" style="background: red;">HOT</div>
         <div class="game-icon">✈️</div>
-        <div class="game-name">Aviator (Demo)</div>
+        <div class="game-name">Aviator Pro</div>
+      </div>
+      <div class="game-card">
+        <div class="game-icon">🏏</div>
+        <div class="game-name">SABA Sports</div>
+      </div>
+      <div class="game-card">
+        <div class="game-icon">🃏</div>
+        <div class="game-name">Rummy Players</div>
+      </div>
+      <div class="game-card">
+        <div class="game-icon">🏎️</div>
+        <div class="game-name">Crash Racing</div>
+      </div>
+      <div class="game-card">
+        <div class="game-icon">🎡</div>
+        <div class="game-name">Evolution</div>
+      </div>
+      <div class="game-card">
+        <div class="game-icon">🦈</div>
+        <div class="game-name">Fishing Joy</div>
       </div>
     </div>
   </div>
 
   <div class="bottom-nav">
     <div style="text-align: center; font-size: 11px; color: gray;">🏠<br>HOME</div>
+    <div style="text-align: center; font-size: 11px; color: gray;">🎟️<br>PROMO</div>
     <div class="nav-center">Get ₹500</div>
+    <div style="text-align: center; font-size: 11px; color: gray;">💰<br>EARN</div>
     <div style="text-align: center; font-size: 11px; color: gray;">👤<br>MINE</div>
   </div>
 
   <script>
-    // Offline Game Logic (JavaScript)
-    let balance = 500; // Starting fake balance
+    let balance = 5000;
 
-    function updateBalanceUI() {
-      document.getElementById('balance-display').innerText = "₹ " + balance;
-    }
-
-    function openGame() {
-      document.getElementById('menu-area').style.display = 'none';
-      document.getElementById('game-play-area').style.display = 'block';
-    }
-
-    function closeGame() {
-      document.getElementById('game-play-area').style.display = 'none';
-      document.getElementById('menu-area').style.display = 'flex';
+    function updateUI() {
+      document.getElementById('balance-display').innerText = "₹ " + balance + ".00";
     }
 
     function addFunds() {
-      balance += 100;
-      updateBalanceUI();
-      alert("Offline Test Fund Added: ₹100");
+      balance += 500;
+      updateUI();
+      alert("Added ₹500 Test Balance");
     }
 
-    function rollDice() {
-      if (balance < 50) {
-        document.getElementById('game-message').innerText = "Not enough balance! Click Deposit.";
-        document.getElementById('game-message').style.color = "red";
-        return;
-      }
+    // Menu Navigation
+    function showMenu() {
+      document.getElementById('menu-area').style.display = 'flex';
+      document.getElementById('slot-area').style.display = 'none';
+      document.getElementById('dice-area').style.display = 'none';
+    }
 
-      // 1. Paise katna (Cost to play)
-      balance -= 50;
-      updateBalanceUI();
+    function openGame(type) {
+      document.getElementById('menu-area').style.display = 'none';
+      if(type === 'slot') document.getElementById('slot-area').style.display = 'block';
+      if(type === 'dice') document.getElementById('dice-area').style.display = 'block';
+    }
+
+    // Mini Slot Logic
+    const items = ['🍒', '🍋', '💎', '🔔'];
+    function spinSlots() {
+      if(balance < 100) return alert("Not enough balance!");
+      balance -= 100; updateUI();
       
-      // 2. Dice ghumne ka animation effect
-      document.getElementById('dice-result').innerText = "⏳";
-      document.getElementById('game-message').innerText = "Rolling...";
-      document.getElementById('game-message').style.color = "#aaa";
+      let msg = document.getElementById('slot-msg');
+      msg.innerText = "Spinning..."; msg.style.color = "white";
 
-      // 3. 1 second baad result dena
-      setTimeout(() => {
-        // Random number 1 se 6 ke beech generate karna
-        let roll = Math.floor(Math.random() * 6) + 1;
-        document.getElementById('dice-result').innerText = roll;
-
-        // Win/Loss Logic
-        if (roll >= 4) {
-          let winAmount = 100; // 50 lagaye the, 100 mile (Profit 50)
-          balance += winAmount;
-          document.getElementById('game-message').innerText = "You Won ₹50!";
-          document.getElementById('game-message').style.color = "#00ff00";
-        } else {
-          document.getElementById('game-message').innerText = "You Lost ₹50.";
-          document.getElementById('game-message').style.color = "red";
+      let i = 0;
+      let interval = setInterval(() => {
+        document.getElementById('slot1').innerText = items[Math.floor(Math.random()*items.length)];
+        document.getElementById('slot2').innerText = items[Math.floor(Math.random()*items.length)];
+        document.getElementById('slot3').innerText = items[Math.floor(Math.random()*items.length)];
+        i++;
+        if(i > 10) {
+          clearInterval(interval);
+          checkSlotWin();
         }
-        
-        updateBalanceUI();
-      }, 1000); // 1000 milliseconds = 1 second delay
+      }, 100);
+    }
+
+    function checkSlotWin() {
+      let s1 = document.getElementById('slot1').innerText;
+      let s2 = document.getElementById('slot2').innerText;
+      let s3 = document.getElementById('slot3').innerText;
+      let msg = document.getElementById('slot-msg');
+
+      if(s1 === s2 && s2 === s3) {
+        balance += 600; // 100 cost + 500 profit
+        msg.innerText = "JACKPOT! You Won ₹500!"; msg.style.color = "#00ff00";
+      } else {
+        msg.innerText = "Try Again! You Lost ₹100."; msg.style.color = "red";
+      }
+      updateUI();
+    }
+
+    // Lucky Dice Logic
+    function rollDice() {
+      if(balance < 50) return alert("Not enough balance!");
+      balance -= 50; updateUI();
+      
+      let dice = document.getElementById('dice-result');
+      let msg = document.getElementById('dice-msg');
+      
+      dice.innerText = "⏳";
+      msg.innerText = "Rolling..."; msg.style.color = "white";
+
+      setTimeout(() => {
+        let roll = Math.floor(Math.random() * 6) + 1;
+        dice.innerText = roll;
+        if(roll >= 4) {
+          balance += 150; // 50 cost + 100 profit
+          msg.innerText = "You Won ₹100!"; msg.style.color = "#00ff00";
+        } else {
+          msg.innerText = "You Lost ₹50."; msg.style.color = "red";
+        }
+        updateUI();
+      }, 1000);
     }
   </script>
 </body>
 </html>
-
